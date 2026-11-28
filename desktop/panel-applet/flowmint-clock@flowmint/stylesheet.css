@@ -1,0 +1,787 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* FlowMint Clock Hub — Identitas visual hitam-merah (#E2231A) + JetBrains Mono */
+
+/* Panel atas: tanpa latar belakang kaca, menyatu penuh dengan panel (maks 30 px) */
+.applet-box.fm-clock-hub,
+.applet-box.fm-clock-hub:hover,
+.applet-box.fm-clock-hub:checked,
+.applet-box.fm-clock-hub:active,
+.fm-clock-hub {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    spacing: 6px;
+    padding: 0 2px;
+}
+
+.fm-power-btn,
+.fm-clock-btn,
+.fm-notif-btn {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 6px;
+    padding: 0 2px;
+    margin: 0;
+    color: #F2F2F2;
+    transition-duration: 120ms;
+}
+
+.fm-power-btn:hover,
+.fm-power-btn:active {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    color: #E2231A;
+}
+
+.fm-clock-btn:hover .fm-clock-time,
+.fm-notif-btn:hover {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    color: #FFFFFF;
+}
+
+.fm-clock-stack {
+    spacing: 0px;
+    padding: 0px;
+    margin: 0px;
+}
+
+.fm-clock-time {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 700;
+    color: #F2F2F2;
+    padding: 0px;
+    margin: 0px;
+}
+
+.fm-clock-date {
+    font-family: "JetBrains Mono", monospace;
+    color: #9A9A9E;
+    padding: 0px;
+    margin: 0px;
+}
+
+.fm-notif-badge {
+    background-color: #E2231A;
+    color: #FFFFFF;
+    border-radius: 999px;
+    padding: 0px 5px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 7.5pt;
+    font-weight: 700;
+}
+
+/* Hilangkan total kotak pembungkus luar menu Cinnamon (seperti FlowMint Start Menu) */
+.menu.fm-hub-shell,
+.menu.fm-hub-shell.menu-top,
+.menu.fm-hub-shell.menu-bottom,
+.fm-hub-box {
+    background-color: transparent;
+    border: none;
+    border-width: 0px;
+    border-radius: 0px;
+    box-shadow: none;
+    padding: 0px;
+    margin: 0px;
+    -arrow-background-color: transparent;
+    -arrow-border-width: 0px;
+    -arrow-base: 0px;
+    -arrow-rise: 0px;
+}
+
+/* Menu Daya: satu kartu melengkung pas di bawah ikon daya */
+.fm-power-card {
+    background-color: rgba(11, 11, 12, 0.96);
+    border: 1px solid #2A2A2D;
+    border-radius: 14px;
+    padding: 6px;
+    margin: 4px;
+    min-width: 185px;
+    color: #F2F2F2;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+}
+
+.fm-power-card .popup-menu-item {
+    border-radius: 8px;
+    padding: 6px 10px;
+    spacing: 8px;
+}
+
+.fm-power-card .popup-menu-item:active {
+    background-color: rgba(226, 35, 26, 0.22);
+    color: #FFFFFF;
+}
+
+.fm-power-card-eco {
+    background-color: #0B0B0C;
+    transition-duration: 0ms;
+}
+
+/* Popup Kapsul 3 Halaman — 12-Column Grid System (480x584 px, padding 20px, gutter 12px, spasi kelipatan 8px) */
+.fm-hub-popup {
+    background-color: rgba(13, 13, 13, 0.96);
+    border: 1px solid #2A2A2A;
+    border-radius: 18px;
+    padding: 20px;
+    margin: 6px;
+    color: #F2F2F2;
+    width: 480px;
+    min-width: 480px;
+    max-width: 480px;
+    height: 584px;
+    min-height: 584px;
+    max-height: 584px;
+    spacing: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.60);
+}
+
+.fm-page-col {
+    width: 440px;
+    min-width: 440px;
+    max-width: 440px;
+    height: 496px;
+    min-height: 496px;
+    max-height: 496px;
+    spacing: 16px;
+}
+
+/* 12-Column Grid Helpers (total 440px, gutter 12px) */
+.fm-grid-row {
+    width: 440px;
+    max-width: 440px;
+    spacing: 12px;
+}
+
+.fm-col-1 { width: 26px; min-width: 26px; max-width: 26px; }
+.fm-col-3 { width: 101px; min-width: 101px; max-width: 101px; }
+.fm-col-4 { width: 139px; min-width: 139px; max-width: 139px; }
+.fm-col-8 { width: 289px; min-width: 289px; max-width: 289px; }
+.fm-col-9 { width: 327px; min-width: 327px; max-width: 327px; }
+.fm-col-10 { width: 364px; min-width: 364px; max-width: 364px; }
+.fm-col-12 { width: 440px; min-width: 440px; max-width: 440px; }
+
+.fm-cal-row {
+    spacing: 0px;
+}
+
+.fm-hub-popup-eco {
+    background-color: #0D0D0D;
+    transition-duration: 0ms;
+}
+
+.fm-nav-row {
+    width: 440px;
+    max-width: 440px;
+    spacing: 12px;
+}
+
+.fm-nav-arrow {
+    background-color: #161616;
+    border: 1px solid #2A2A2A;
+    border-radius: 999px;
+    width: 26px;
+    height: 26px;
+    color: #F2F2F2;
+    transition-duration: 140ms;
+}
+
+.fm-nav-arrow:hover {
+    border-color: rgba(229, 57, 53, 0.70);
+    background-color: rgba(229, 57, 53, 0.16);
+}
+
+.fm-seg-bar {
+    background-color: #161616;
+    border: 1px solid #2A2A2A;
+    border-radius: 999px;
+    padding: 3px;
+    spacing: 4px;
+}
+
+.fm-seg-btn {
+    border-radius: 999px;
+    padding: 4px 12px;
+    border: 1px solid transparent;
+    color: #9A9A9E;
+    font-weight: 600;
+    font-size: 9pt;
+    transition-duration: 140ms;
+}
+
+.fm-seg-btn:hover {
+    color: #F2F2F2;
+}
+
+.fm-seg-active {
+    background-color: #0D0D0D;
+    border: 1px solid rgba(229, 57, 53, 0.75);
+    color: #F2F2F2;
+}
+
+.fm-seg-inner {
+    spacing: 6px;
+}
+
+.fm-red-dot {
+    background-color: #E53935;
+    border-radius: 3px;
+    width: 6px;
+    height: 6px;
+}
+
+/* Halaman 1: Jam Hero & Kalender Bulanan */
+.fm-clock-hero-card {
+    width: 440px;
+    max-width: 440px;
+    background-color: #161616;
+    border: 1px solid #2A2A2A;
+    border-radius: 14px;
+    padding: 12px 16px;
+    spacing: 12px;
+}
+
+.fm-hero-time {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 18pt;
+    font-weight: 700;
+    color: #F2F2F2;
+}
+
+.fm-hero-date {
+    font-size: 9pt;
+    color: #9A9A9E;
+}
+
+.fm-pill-btn {
+    background-color: #161618;
+    border: 1px solid #2A2A2D;
+    border-radius: 8px;
+    min-width: 0px;
+    min-height: 0px;
+    height: 24px;
+    padding: 0px 10px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 8pt;
+    color: #F2F2F2;
+    transition-duration: 140ms;
+}
+
+.fm-pill-btn:hover {
+    border-color: rgba(226, 35, 26, 0.70);
+    background-color: rgba(226, 35, 26, 0.16);
+}
+
+.fm-pill-accent {
+    background-color: #E2231A;
+    border-color: #E2231A;
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.fm-pill-accent:hover {
+    background-color: #C81E16;
+    border-color: #C81E16;
+}
+
+.fm-cal-card {
+    width: 440px;
+    max-width: 440px;
+    background-color: #161616;
+    border: 1px solid #2A2A2A;
+    border-radius: 14px;
+    padding: 10px 16px;
+    spacing: 8px;
+}
+
+.fm-cal-month-title {
+    font-weight: 700;
+    font-size: 10pt;
+    color: #F2F2F2;
+}
+
+.fm-cal-col {
+    width: 58px;
+    min-width: 58px;
+    max-width: 58px;
+}
+
+.fm-cal-dow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 7.5pt;
+    color: #9A9A9E;
+    padding: 2px 0px;
+    width: 56px;
+    text-align: center;
+}
+
+.fm-cal-weeknum {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 7.5pt;
+    color: #6B6B72;
+    padding: 3px 2px;
+    width: 22px;
+    text-align: center;
+}
+
+.fm-cal-cell {
+    border-radius: 8px;
+    min-width: 0px;
+    min-height: 0px;
+    padding: 0px;
+    width: 32px;
+    height: 22px;
+    text-align: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 8.5pt;
+    color: #F2F2F2;
+    transition-duration: 100ms;
+}
+
+.fm-cal-cell:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.fm-cal-today {
+    background-color: #E53935;
+    color: #FFFFFF;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.fm-cal-today:hover {
+    background-color: #C62828;
+}
+
+.fm-cal-selected {
+    border: 1px solid rgba(229, 57, 53, 0.85);
+    background-color: rgba(229, 57, 53, 0.16);
+    color: #FFFFFF;
+    border-radius: 10px;
+}
+
+.fm-cal-has-agenda {
+    border-bottom: 2px solid #E53935;
+}
+
+.fm-cal-weekend {
+    color: #9A9A9E;
+}
+
+.fm-cal-other-month {
+    color: rgba(154, 154, 158, 0.35);
+}
+
+/* Agenda 14 Hari (4 col tanggal + 8 col detail) */
+.fm-agenda-box {
+    width: 440px;
+    max-width: 440px;
+    background-color: #161616;
+    border: 1px solid #2A2A2A;
+    border-radius: 14px;
+    padding: 10px 16px;
+    spacing: 8px;
+}
+
+.fm-agenda-header {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 8pt;
+    font-weight: 700;
+    color: #9A9A9E;
+}
+
+.fm-agenda-scroll {
+    height: 92px;
+    min-height: 92px;
+    max-height: 92px;
+}
+
+.fm-agenda-row {
+    spacing: 12px;
+    padding: 2px 0px;
+    border-radius: 8px;
+}
+
+.fm-agenda-date-col {
+    width: 120px;
+    min-width: 120px;
+    max-width: 120px;
+    spacing: 6px;
+}
+
+.fm-agenda-dot-slot {
+    width: 8px;
+    min-width: 8px;
+    max-width: 8px;
+}
+
+.fm-agenda-date {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 8.5pt;
+    color: #F2F2F2;
+}
+
+.fm-agenda-today {
+    color: #E2231A;
+    font-weight: 700;
+}
+
+.fm-agenda-weekend {
+    color: #9A9A9E;
+}
+
+.fm-agenda-past {
+    color: #7C7C84;
+    font-size: 8pt;
+}
+
+.fm-agenda-form {
+    background-color: #0B0B0C;
+    border: 1px solid #2A2A2D;
+    border-radius: 12px;
+    padding: 8px 10px;
+    spacing: 6px;
+}
+
+.fm-agenda-entry {
+    background-color: #161618;
+    border: 1px solid #2A2A2D;
+    border-radius: 8px;
+    padding: 4px 8px;
+    color: #F2F2F2;
+    font-size: 9pt;
+    caret-color: #E2231A;
+}
+
+.fm-agenda-entry:focus {
+    border-color: rgba(226, 35, 26, 0.70);
+}
+
+.fm-agenda-del-btn {
+    border-radius: 999px;
+    padding: 0px 6px;
+    color: #9A9A9E;
+    font-weight: 700;
+}
+
+.fm-agenda-del-btn:hover {
+    color: #E2231A;
+}
+
+.fm-link-btn {
+    border-radius: 999px;
+    padding: 4px 10px;
+    color: #9A9A9E;
+    font-size: 8.5pt;
+    transition-duration: 120ms;
+}
+
+.fm-link-btn:hover {
+    color: #F2F2F2;
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.fm-placeholder-card {
+    background-color: #161618;
+    border: 1px solid #2A2A2D;
+    border-radius: 16px;
+    padding: 24px 16px;
+}
+
+/* Halaman 3: Notifikasi (lebar terkunci di dalam kapsul 440px) */
+.fm-notif-header {
+    width: 440px;
+    max-width: 440px;
+    spacing: 8px;
+}
+
+.fm-notif-count-label {
+    font-weight: 700;
+    font-size: 10pt;
+    color: #F2F2F2;
+}
+
+.fm-notif-dnd-row {
+    width: 440px;
+    max-width: 440px;
+    background-color: #161618;
+    border: 1px solid #2A2A2D;
+    border-radius: 14px;
+    padding: 8px 12px;
+    spacing: 8px;
+}
+
+.fm-dnd-pill {
+    background-color: #0B0B0C;
+    border: 1px solid #2A2A2D;
+    border-radius: 999px;
+    min-width: 0px;
+    min-height: 0px;
+    height: 24px;
+    padding: 0px 10px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 8pt;
+    color: #9A9A9E;
+    transition-duration: 140ms;
+}
+
+.fm-dnd-pill-on {
+    background-color: #E2231A;
+    border-color: #E2231A;
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.fm-notif-scroll {
+    width: 440px;
+    max-width: 440px;
+    height: 316px;
+    min-height: 316px;
+    max-height: 316px;
+}
+
+.fm-notif-bin {
+    width: 432px;
+    max-width: 432px;
+    spacing: 8px;
+}
+
+.fm-notif-item-wrap {
+    width: 432px;
+    max-width: 432px;
+    min-width: 0px;
+    margin: 0px;
+    padding: 0px;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.fm-notif-bin #notification,
+.fm-notif-bin .notification {
+    width: 432px;
+    max-width: 432px;
+    min-width: 0px;
+    margin: 0px;
+    background-color: #161618;
+    border: 1px solid #2A2A2D;
+    border-radius: 12px;
+    padding: 10px 12px;
+    box-shadow: none;
+}
+
+.fm-notif-bin .notification-button,
+.fm-banner-card .notification-button {
+    background-color: #0B0B0C;
+    border: 1px solid #2A2A2D;
+    border-radius: 8px;
+    padding: 4px 10px;
+    color: #F2F2F2;
+    font-size: 8.5pt;
+    transition-duration: 120ms;
+}
+
+.fm-notif-bin .notification-button:hover,
+.fm-banner-card .notification-button:hover {
+    border-color: rgba(226, 35, 26, 0.70);
+    background-color: rgba(226, 35, 26, 0.14);
+    color: #FFFFFF;
+}
+
+/* Banner Notifikasi Bertumpuk (pojok kanan atas, bebas tumpang tindih popup) */
+.fm-banner-card {
+    width: 340px;
+    max-width: 340px;
+    min-width: 340px;
+    background-color: rgba(11, 11, 12, 0.94);
+    border: 1px solid #2A2A2D;
+    border-radius: 14px;
+    padding: 0px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.fm-banner-body {
+    padding: 10px 12px 8px 12px;
+}
+
+.fm-banner-card #notification,
+.fm-banner-card .notification {
+    width: 316px;
+    max-width: 316px;
+    min-width: 0px;
+    margin: 0px;
+    padding: 0px;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.fm-banner-bar-track {
+    width: 316px;
+    height: 3px;
+    background-color: #232327;
+    margin: 0px 12px 10px 12px;
+    border-radius: 999px;
+}
+
+.fm-banner-bar-fill {
+    width: 316px;
+    height: 3px;
+    background-color: #E2231A;
+    border-radius: 999px;
+}
+
+.fm-notif-empty {
+    width: 440px;
+    max-width: 440px;
+    height: 316px;
+    min-height: 316px;
+    max-height: 316px;
+    background-color: #161616;
+    border: 1px solid #2A2A2A;
+    border-radius: 16px;
+    padding: 24px 16px;
+    spacing: 8px;
+}
+
+/* Halaman 2: Media Putar (Switcher 12 col + Art 3 col + Info 9 col) */
+.fm-player-pills-scroll {
+    width: 440px;
+    max-width: 440px;
+}
+
+.fm-player-pills {
+    spacing: 8px;
+}
+
+.fm-player-pill {
+    background-color: #0D0D0D;
+    border: 1px solid #2A2A2A;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 8pt;
+    color: #9A9A9E;
+    transition-duration: 120ms;
+}
+
+.fm-player-pill-active {
+    border-color: rgba(229, 57, 53, 0.75);
+    color: #FFFFFF;
+}
+
+.fm-media-card {
+    width: 440px;
+    max-width: 440px;
+    background-color: #161616;
+    border: 1px solid #2A2A2A;
+    border-radius: 16px;
+    padding: 16px;
+    spacing: 16px;
+}
+
+.fm-media-art-box {
+    background-color: #0D0D0D;
+    border: 1px solid #2A2A2A;
+    border-radius: 8px;
+    width: 88px;
+    height: 88px;
+}
+
+.fm-media-title {
+    font-weight: 700;
+    font-size: 10.5pt;
+    color: #F2F2F2;
+}
+
+.fm-media-artist {
+    font-size: 9pt;
+    color: #9A9A9E;
+}
+
+.fm-media-top {
+    spacing: 12px;
+}
+
+.fm-media-meta {
+    width: 308px;
+    max-width: 308px;
+    spacing: 4px;
+}
+
+.fm-media-lyric {
+    font-family: Ubuntu Sans, sans-serif;
+    font-size: 9.5pt;
+    color: #F2F2F2;
+}
+
+.fm-media-lyric-ar {
+    font-family: Lotus, Noto Naskh Arabic, serif;
+    font-size: 11pt;
+}
+
+.fm-media-lyric-cjk {
+    font-family: Noto Sans CJK JP, sans-serif;
+    font-size: 9.5pt;
+}
+
+.fm-media-time-row {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 8pt;
+    color: #9A9A9E;
+}
+
+.fm-media-controls {
+    spacing: 14px;
+}
+
+.fm-media-ctrl-btn {
+    background-color: #0B0B0C;
+    border: 1px solid #2A2A2D;
+    border-radius: 999px;
+    width: 34px;
+    height: 34px;
+    color: #F2F2F2;
+    transition-duration: 120ms;
+}
+
+.fm-media-ctrl-btn:hover {
+    border-color: rgba(226, 35, 26, 0.65);
+    background-color: rgba(226, 35, 26, 0.14);
+}
+
+.fm-media-play-btn {
+    background-color: #E2231A;
+    border: 1px solid #E2231A;
+    border-radius: 999px;
+    width: 42px;
+    height: 42px;
+    color: #FFFFFF;
+    transition-duration: 120ms;
+}
+
+.fm-media-play-btn:hover {
+    background-color: #C81E16;
+}
+
+.fm-media-empty {
+    width: 440px;
+    max-width: 440px;
+    height: 496px;
+    min-height: 496px;
+    max-height: 496px;
+    background-color: #161616;
+    border: 1px solid #2A2A2A;
+    border-radius: 16px;
+    padding: 24px 16px;
+    spacing: 8px;
+}
+
+.fm-muted {
+    color: #9A9A9E;
+}
